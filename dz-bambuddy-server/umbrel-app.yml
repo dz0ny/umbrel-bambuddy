@@ -1,0 +1,46 @@
+manifestVersion: 1
+id: dz-bambuddy-server
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - server
+    note: Optional. Your time zone, for example Europe/Ljubljana. Used for schedules and timestamps. Defaults to UTC.
+name: Bambuddy
+tagline: Run your Bambu Lab printers without the cloud
+icon: https://raw.githubusercontent.com/dz0ny/umbrel-bambuddy/main/dz-bambuddy-server/icon.png
+category: automation
+version: "1.4.1"
+port: 8427
+description: >-
+  Bambuddy is a self-hosted control center for Bambu Lab printers. Monitor printers and cameras, queue jobs across several printers, search past prints with filament use and cost, and slice models from the browser.
+
+
+  Before adding a printer, enable LAN Only Mode and then Developer Mode on it, and note the access code. Developer Mode turns off Bambu's own cloud features.
+
+
+  Bambuddy is not behind the Umbrel login. Turn on authentication in Bambuddy when you first open it, otherwise anyone on your network can control your printers. Do not port-forward it.
+
+
+  To slice in the browser, turn on Use Slicer API in Settings > Slicer. Bambu Studio and OrcaSlicer are both included; leave the sidecar URL empty.
+
+
+  Requires an x86-64 Umbrel, because the slicers are not published for ARM.
+developer: maziggy
+website: https://bambuddy.cool
+submitter: dz0ny
+submission: https://github.com/dz0ny/umbrel-bambuddy
+repo: https://github.com/maziggy/bambuddy
+support: https://github.com/dz0ny/umbrel-bambuddy/issues
+gallery:
+  - https://raw.githubusercontent.com/maziggy/bambuddy/v1.4.1/docs/screenshots/printers.png
+  - https://raw.githubusercontent.com/maziggy/bambuddy/v1.4.1/docs/screenshots/print-queue.png
+  - https://raw.githubusercontent.com/maziggy/bambuddy/v1.4.1/docs/screenshots/archives.png
+releaseNotes: ""
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+backupIgnore:
+  - data/logs/*

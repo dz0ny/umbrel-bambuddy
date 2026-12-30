@@ -1,0 +1,38 @@
+version: "3.7"
+
+services:
+  # Host networking is needed for printer discovery (SSDP) and virtual printers.
+  # The web app listens on PORT, which must match `port` in umbrel-app.yml.
+  server:
+    image: ghcr.io/maziggy/bambuddy:1.4.1@sha256:0dae08ffdff5b22d5e602879d6e332dc0cec87d99991ed60a5060ce27aeb8a9a
+    network_mode: host
+    cap_add:
+      - NET_BIND_SERVICE # virtual printer ports 322 and 990
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      PORT: "8427"
+      PUID: "1000"
+      PGID: "1000"
+      BAMBU_STUDIO_API_URL: http://127.0.0.1:38427
+      SLICER_API_URL: http://127.0.0.1:38428
+    volumes:
+      - ${APP_DATA_DIR}/data/app:/app/data
+      - ${APP_DATA_DIR}/data/logs:/app/logs
+
+  # The slicers have no login, so they are published on loopback only.
+  bambu-studio:
+    image: ghcr.io/maziggy/bambu-studio-api:bambuddy-1.4.1@sha256:75faf2836ddc987334acd595a6fb0de4af234d0ba80717dcbe689e38851421f0
+    restart: on-failure
+    ports:
+      - "127.0.0.1:38427:3000"
+    volumes:
+      - ${APP_DATA_DIR}/data/bambu-studio:/app/data
+
+  orca:
+    image: ghcr.io/maziggy/orca-slicer-api:bambuddy-1.4.1@sha256:1d1ea91e976797ab656b0a688b793a81535f88046107b1b63b4781c8365b8c9b
+    restart: on-failure
+    ports:
+      - "127.0.0.1:38428:3000"
+    volumes:
+      - ${APP_DATA_DIR}/data/orca:/app/data
